@@ -951,7 +951,29 @@ window.CLAUDE_COURSE = {
     },
     "icon": "🏡",
     "color": "#2a6b4a",
-    "episodes": [],
+    "episodes": [
+     {
+      "id": "036-daily-life-ep01",
+      "no": 1,
+      "file": "ep01.html",
+      "path": "daily-life/ep01.html",
+      "title": {
+       "zh": "旅遊規劃",
+       "en": "Trip Planning"
+      },
+      "sub": {
+       "zh": "釐清需求、行程骨架、交通時間、預算表、雨備方案",
+       "en": "Needs, itinerary skeleton, travel time, budget sheet, rain plans"
+      },
+      "shots": 6,
+      "dur": 83,
+      "langs": [
+       "zh",
+       "en"
+      ],
+      "asof": "2026-12"
+     }
+    ],
     "overview": {
      "id": "035-daily-life-overview",
      "no": 0,
@@ -1004,7 +1026,7 @@ window.CLAUDE_COURSE = {
     "quizzes": []
    }
   ],
-  "updated": "2026-11-25",
+  "updated": "2026-12-02",
   "languages": [
    "zh",
    "en"
@@ -1396,7 +1418,7 @@ window.CLAUDE_COURSE = {
    "no": 1,
    "title": "旅遊規劃",
    "title_en": "Trip Planning",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "037-daily-life-ep02",
@@ -1597,6 +1619,6 @@ window.CLAUDE_COURSE = {
    "status": "todo"
   }
  ],
- "live": 42,
+ "live": 43,
  "total": 65
 };
