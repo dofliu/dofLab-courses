@@ -1,0 +1,278 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>工程數學 | 偏微分方程(II)：波動方程（第 5 輪）</title>
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<header class="top">
+  <div class="wrap">
+    <div class="course">工程數學互動學習 · Partial Differential Equations · Unit 26 · Round 5</div>
+    <h1>偏微分方程(II)：波動方程（第 5 輪）</h1>
+    <nav class="rail" aria-label="關卡進度">
+      <button class="step active" data-go="0"><div class="bar"></div><span>📚 學習</span></button>
+      <button class="step" data-go="1" disabled><div class="bar"></div><span>🔍 理解</span></button>
+      <button class="step" data-go="2" disabled><div class="bar"></div><span>✏️ 測驗</span></button>
+      <button class="step" data-go="3" disabled><div class="bar"></div><span>🏆 挑戰</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="stage" id="s0">
+  <h2>關卡 1 · 學習</h2>
+  <p class="lead">吉他弦被撥動後為什麼會發出固定音高？答案藏在<span class="hl">波動方程</span>：弦的每一個「駐波模態」以自己的頻率振動，合起來就是我們聽到的音色。熱傳導是「衰減」，波動則是「振盪」——兩者差別只在時間的那一階導數。</p>
+
+  <div class="def">
+    <div class="tag">DEFINITION · 一維波動方程</div>
+    <div class="formula">$$\frac{\partial^2 u}{\partial t^2}=c^2\,\frac{\partial^2 u}{\partial x^2},\qquad 0<x<L,\ t>0$$</div>
+    <p>$u(x,t)$ 為弦的橫向位移，波速 $c=\sqrt{T/\mu}$（$T$：張力，$\mu$：線密度）。固定端 $u(0,t)=u(L,t)=0$。因為時間是<b>二階</b>，需要<span class="hl">兩個初始條件</span>：初位移 $u(x,0)=f(x)$ 與初速度 $u_t(x,0)=g(x)$。</p>
+  </div>
+
+  <div class="def teal">
+    <div class="tag">KEY IDEA · 分離變數 $u=X(x)T(t)$</div>
+    <p>代入後 $\dfrac{T''}{c^2T}=\dfrac{X''}{X}=-\lambda$。空間部分 $X''+\lambda X=0$ 配合固定端得</p>
+    <div class="formula">$$X_n=\sin\frac{n\pi x}{L},\quad \lambda_n=\left(\frac{n\pi}{L}\right)^2$$</div>
+    <p>時間部分 $T''+c^2\lambda_nT=0$ 是簡諧振盪（不像熱傳導是指數衰減），角頻率 $\omega_n=\dfrac{n\pi c}{L}$。通解：</p>
+    <div class="formula">$$u(x,t)=\sum_{n=1}^{\infty}\left(A_n\cos\omega_nt+B_n\sin\omega_nt\right)\sin\frac{n\pi x}{L}$$</div>
+    <div class="formula">$$A_n=\frac2L\int_0^L f(x)\sin\frac{n\pi x}{L}dx,\qquad B_n=\frac{2}{n\pi c}\int_0^L g(x)\sin\frac{n\pi x}{L}dx$$</div>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th>物理量</th><th>公式</th><th>意義</th></tr></thead>
+    <tbody>
+      <tr><td>第 $n$ 模態頻率</td><td>$f_n=\dfrac{nc}{2L}$</td><td>整數倍諧波：$f_n=nf_1$</td></tr>
+      <tr><td>基頻週期</td><td>$T_1=\dfrac{2L}{c}$</td><td>波來回一趟的時間</td></tr>
+      <tr><td>波速</td><td>$c=\sqrt{T/\mu}$</td><td>張力越大、弦越輕，音越高</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="def">
+    <div class="tag">KEY IDEA · d'Alembert 行進波（無限長弦）</div>
+    <div class="formula">$$u(x,t)=\frac12\big[f(x-ct)+f(x+ct)\big]+\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds$$</div>
+    <p>當 $g=0$：初始波形分裂為<span class="hl">向左、向右各一半振幅</span>的兩個波，以速度 $c$ 傳播。</p>
+  </div>
+
+  <div class="panel">
+    <h3>互動圖：三個模態疊加的弦</h3>
+    <p class="note">取 $L=\pi$、$c=1$、初速度為 0：$u(x,t)=\sum_{n=1}^{3}a_n\cos(nt)\sin(nx)$。調整各模態振幅 $a_n$ 與時間 $t$，觀察基頻（週期 $2\pi$）與諧波如何同步振動。</p>
+    <div class="ctrls">
+      <label for="st"><span>時間 $t$ = <output id="ot">0.00</output></span><input type="range" id="st" min="0" max="6.283" step="0.01" value="0"></label>
+      <label for="a1"><span>$a_1$ = <output id="o1">2.0</output></span><input type="range" id="a1" min="-3" max="3" step="0.1" value="2"></label>
+      <label for="a2"><span>$a_2$ = <output id="o2">0.0</output></span><input type="range" id="a2" min="-3" max="3" step="0.1" value="0"></label>
+      <label for="a3"><span>$a_3$ = <output id="o3">1.0</output></span><input type="range" id="a3" min="-3" max="3" step="0.1" value="1"></label>
+    </div>
+    <div class="row"><button class="btn alt" id="play" type="button">▶ 播放動畫</button></div>
+    <svg id="plot" viewBox="0 0 360 220" role="img" aria-label="弦在時間 t 的波形與初始波形比較圖"></svg>
+    <div class="legend"><span><i style="border-color:var(--navy)"></i>$u(x,t)$</span><span><i style="border-color:var(--muted);border-top-style:dotted"></i>初始波形 $u(x,0)$</span></div>
+    <div class="readout" id="rd"></div>
+  </div>
+
+  <div class="row"><button class="btn" id="toEx">我已了解 → 前往例題</button></div>
+</section>
+
+<section class="stage" id="s1" hidden>
+  <h2>關卡 2 · 理解</h2>
+  <p class="lead">兩個例題：先看「只有初位移」，再看「只有初速度」。展開至少 1 個例題後即可前往測驗。</p>
+
+  <div class="ex">
+    <div class="q">
+      <div class="lvl">例題 1 · 基礎 · 初位移為模態組合</div>
+      <p>解 $u_{tt}=4u_{xx}$，$0<x<\pi$，$u(0,t)=u(\pi,t)=0$，$u(x,0)=3\sin x-\sin 3x$，$u_t(x,0)=0$。</p>
+    </div>
+    <div class="acc">
+      <button aria-expanded="false" data-acc="ex1">▸ 顯示解題步驟</button>
+      <div class="steps" id="ex1" hidden>
+        <div><div>$c^2=4\Rightarrow c=2$，$L=\pi$，所以 $\omega_n=\dfrac{n\pi c}{L}=2n$。</div></div>
+        <div><div>初始位移已是正弦模態的組合：$A_1=3,\ A_3=-1$，其餘為 0。初速度為 0 ⇒ 所有 $B_n=0$。</div></div>
+        <div><div>每個模態乘上 $\cos(2nt)$：$$u(x,t)=3\cos 2t\,\sin x-\cos 6t\,\sin 3x$$</div></div>
+        <div><div>驗算：$u_{tt}=-12\cos2t\sin x+36\cos6t\sin3x$；$4u_{xx}=4(-3\cos2t\sin x+9\cos6t\sin3x)$ 相等 ✓；$t=0$ 得初始條件 ✓。</div></div>
+        <div><div>第 3 模態頻率是第 1 模態的 3 倍（$\omega_3=6=3\omega_1$），這就是諧波。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="q">
+      <div class="lvl">例題 2 · 進階 · 只有初速度（敲擊弦）</div>
+      <p>解 $u_{tt}=9u_{xx}$，$0<x<\pi$，$u(0,t)=u(\pi,t)=0$，$u(x,0)=0$，$u_t(x,0)=x(\pi-x)$。</p>
+    </div>
+    <div class="acc">
+      <button aria-expanded="false" data-acc="ex2">▸ 顯示解題步驟</button>
+      <div class="steps" id="ex2" hidden>
+        <div><div>$c=3$，$L=\pi$，$\omega_n=3n$。初位移為 0 ⇒ $A_n=0$，只需求 $B_n$。</div></div>
+        <div><div>利用積分（分部積分兩次）$$\int_0^\pi x(\pi-x)\sin nx\,dx=\frac{2\big(1-(-1)^n\big)}{n^3}=\begin{cases}4/n^3,&n\text{ 為奇數}\\0,&n\text{ 為偶數}\end{cases}$$</div></div>
+        <div><div>$$B_n=\frac{2}{n\pi c}\int_0^\pi g\sin nx\,dx=\frac{2}{3n\pi}\cdot\frac{4}{n^3}=\frac{8}{3\pi n^4}\quad(n\text{ 奇數})$$</div></div>
+        <div><div>$$u(x,t)=\frac{8}{3\pi}\sum_{n\ \text{odd}}\frac{\sin 3nt\,\sin nx}{n^4}$$ 例如 $B_1=\dfrac{8}{3\pi}\approx0.849$，$B_3=\dfrac{8}{243\pi}\approx0.0105$。</div></div>
+        <div><div>係數按 $1/n^4$ 衰減，所以第 1 模態幾乎主導：高次諧波很小，波形接近單一正弦。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row"><button class="btn" id="toQuiz" disabled>前往測驗</button><span class="note" id="exNote">請先展開至少 1 個例題。</span></div>
+</section>
+
+<section class="stage" id="s2" hidden>
+  <h2>關卡 3 · 測驗</h2>
+  <p class="lead">5 道選擇題，選完立即顯示解析。答對 4 題以上即可解鎖挑戰關。</p>
+  <div class="quiz" id="quiz"></div>
+  <div class="panel" id="result" hidden>
+    <div class="score" id="score"></div>
+    <div class="row">
+      <button class="btn alt" id="toCh" hidden>前往挑戰關</button>
+      <button class="btn ghost" id="retry" hidden>再試一次</button>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="s3" hidden>
+  <h2>關卡 4 · 挑戰關</h2>
+  <div class="ex"><div class="q">
+    <div class="lvl">工程情境 · 吉他弦被撥動</div>
+    <p>一根吉他弦長 $L=0.65\ \text{m}$，張力 $T=80\ \text{N}$，線密度 $\mu=0.005\ \text{kg/m}$，兩端固定。在 $t=0$ 時把弦的<b>正中央</b>拉起 $h=2\ \text{mm}$（三角形波形）後無初速度釋放。已知三角形初位移的係數 $A_n=\dfrac{8h}{n^2\pi^2}\sin\dfrac{n\pi}{2}$。</p>
+    <p>(a) 求波速 $c$。(b) 求基頻 $f_1$ 與第 3 諧波頻率 $f_3$。(c) 求 $A_1$、$A_2$、$A_3$。(d) 半個基頻週期（$t=T_1/2$）時，弦中點的位移是多少？</p>
+  </div></div>
+
+  <div id="hints" class="quiz"></div>
+  <div class="row">
+    <button class="btn ghost" id="hintBtn">取得提示（剩 3 個）</button>
+    <button class="btn alt" id="solBtn">查看完整解答</button>
+  </div>
+
+  <div class="ex" id="sol" hidden><div class="steps">
+    <div><div>(a) $$c=\sqrt{\frac T\mu}=\sqrt{\frac{80}{0.005}}=\sqrt{16000}\approx126.5\ \text{m/s}$$</div></div>
+    <div><div>(b) $$f_1=\frac{c}{2L}=\frac{126.49}{1.3}\approx97.3\ \text{Hz},\qquad f_3=3f_1\approx291.9\ \text{Hz}$$ 基頻約為 G2（98 Hz）附近。</div></div>
+    <div><div>(c) $$A_1=\frac{8(2)}{\pi^2}\cdot1\approx1.621\ \text{mm},\quad A_2=\frac{8(2)}{4\pi^2}\sin\pi=0,\quad A_3=\frac{16}{9\pi^2}\cdot(-1)\approx-0.180\ \text{mm}$$ 撥中央時偶數諧波全部消失（弦中心是它們的節點）。</div></div>
+    <div><div>(d) 無初速度 ⇒ $u(x,t)=\sum A_n\cos(n\omega_1t)\sin\dfrac{n\pi x}{L}$。$t=T_1/2$ 時 $\omega_1t=\pi$，$\cos n\pi=(-1)^n$，對奇數 $n$ 全為 $-1$：$$u\!\left(\tfrac L2,\tfrac{T_1}2\right)=-\sum_{n\ \text{odd}}A_n\sin\frac{n\pi}2=-u\!\left(\tfrac L2,0\right)=-h=-2\ \text{mm}$$</div></div>
+    <div><div>意義：半週期後弦的波形<span class="hl">整個上下顛倒</span>（中點 $-2$ mm），$T_1=2L/c\approx10.28$ ms；$t=T_1/4$ 時弦暫時變成直線（位移 0）。想要音高更高，可縮短弦長、增加張力或換更輕的弦。</div></div>
+  </div></div>
+
+  <div class="done-card" id="done" hidden>
+    <div class="badge" aria-hidden="true"><span><big>🎸</big>駐波模態<br>解題達人</span></div>
+    <div class="congrats">🎉 恭喜！你已掌握【偏微分方程(II)：波動方程】！</div>
+    <p class="note" id="hintUsed"></p>
+    <button class="btn ghost" id="restart">從頭複習</button>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 國立勤益科技大學 智慧自動化工程系 劉瑞弘 研究室</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+function tex(el){ if(window.renderMathInElement){ try{ renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],output:"mathml",throwOnError:false}); }catch(e){} } }
+function k(s){ try{ return window.katex?katex.renderToString(s,{output:"mathml",throwOnError:false}):s; }catch(e){ return s; } }
+
+let unlocked=0;
+const steps=[...document.querySelectorAll('.step')];
+function go(i){
+  unlocked=Math.max(unlocked,i);
+  for(let j=0;j<4;j++){ $('#s'+j).hidden=j!==i; }
+  steps.forEach((b,j)=>{ b.disabled=j>unlocked; b.classList.toggle('active',j===i); b.classList.toggle('done',j<unlocked||j<i); });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+steps.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+$('#toEx').onclick=()=>go(1);
+
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const q in a)e.setAttribute(q,a[q]);p&&p.appendChild(e);return e;}
+function draw(){
+  const t=+$('#st').value, a=[+$('#a1').value,+$('#a2').value,+$('#a3').value];
+  $('#ot').textContent=t.toFixed(2); a.forEach((v,i)=>$('#o'+(i+1)).textContent=v.toFixed(1));
+  const U=(x,tt)=>a[0]*Math.cos(tt)*Math.sin(x)+a[1]*Math.cos(2*tt)*Math.sin(2*x)+a[2]*Math.cos(3*tt)*Math.sin(3*x);
+  const P=$('#plot'); P.innerHTML='';
+  const L=38,R=350,Tp=12,B=206,M=(Tp+B)/2, X=x=>L+(R-L)*x/Math.PI, Y=v=>M-(B-Tp)/2*v/6;
+  const mono={'font-size':10,fill:'var(--muted)','font-family':'JetBrains Mono,monospace'};
+  for(let v=-6;v<=6;v+=3){ el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:v===0?'var(--muted)':'var(--grid)'},P); const tx=el('text',Object.assign({x:L-6,y:Y(v)+4,'text-anchor':'end'},mono),P); tx.textContent=v; }
+  [['0',0],['π/2',Math.PI/2],['π',Math.PI]].forEach(([s,x])=>{ const tx=el('text',Object.assign({x:X(x),y:B+13,'text-anchor':'middle'},mono),P); tx.textContent=s; });
+  const path=(tt)=>{ let d=''; for(let i=0;i<=240;i++){ const x=Math.PI*i/240; const v=Math.max(-6.5,Math.min(6.5,U(x,tt))); d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(v).toFixed(1); } return d; };
+  el('path',{d:path(0),fill:'none',stroke:'var(--muted)','stroke-width':1.5,'stroke-dasharray':'2 4'},P);
+  el('path',{d:path(t),fill:'none',stroke:'var(--navy)','stroke-width':2.4},P);
+  const um=U(Math.PI/2,t);
+  const ph=(t/(2*Math.PI)*100).toFixed(0);
+  $('#rd').innerHTML=`中點：${k(`u(\\tfrac{\\pi}{2},${t.toFixed(2)})\\approx ${um.toFixed(2)}`)}　已進行基頻週期的 ${ph}%`+'<br><span class="hl">'+(Math.abs(t-Math.PI)<0.03?'半週期：奇數模態反相（−1 倍），偶數模態同相（+1 倍）':(t<0.03?'初始時刻：所有模態同相，形成初始波形':(Math.abs(t-Math.PI/2)<0.03?'四分之一週期：基頻與第 3 諧波的 cos 為 0，只剩 n=2 模態（cos π=−1）':'各模態以 ω=n 同步振盪，彼此頻率成整數比，所以波形每 2π 完整重複')))+'</span>';
+}
+['#st','#a1','#a2','#a3'].forEach(s=>$(s).addEventListener('input',draw));
+let timer=null;
+$('#play').onclick=()=>{
+  if(timer){ clearInterval(timer); timer=null; $('#play').textContent='▶ 播放動畫'; return; }
+  $('#play').textContent='⏸ 暫停';
+  timer=setInterval(()=>{ let t=+$('#st').value+0.04; if(t>6.283) t=0; $('#st').value=t; draw(); },40);
+};
+
+let opened=false;
+document.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click',()=>{
+  const p=document.getElementById(b.dataset.acc), show=p.hidden; p.hidden=!show;
+  b.setAttribute('aria-expanded',show); b.textContent=(show?'▾ 隱藏':'▸ 顯示')+'解題步驟';
+  if(show&&!opened){ opened=true; $('#toQuiz').disabled=false; $('#exNote').textContent='很好！可以前往測驗了。'; }
+}));
+$('#toQuiz').onclick=()=>go(2);
+
+const Q=[
+ {q:'$u_{tt}=9u_{xx}$，$0<x<\\pi$，兩端固定，$u(x,0)=\\sin 2x$，$u_t(x,0)=0$。則 $u(x,t)=\\,?$', o:['\\cos 6t\\,\\sin 2x','\\cos 3t\\,\\sin 2x','\\cos 18t\\,\\sin 2x','\\sin 6t\\,\\sin 2x'], a:0,
+  e:'$c=3$、$L=\\pi$，第 $n=2$ 模態 $\\omega_2=nc\\pi/L=6$。無初速度故用 $\\cos$：$u=\\cos6t\\sin2x$。'},
+ {q:'弦的張力變為原來的 4 倍（其他不變），基頻變為原來的幾倍？', o:['\\tfrac12','2','4','16'], a:1,
+  e:'$c=\\sqrt{T/\\mu}$，$T\\to4T$ 使 $c\\to2c$；$f_1=c/(2L)$ 也變 2 倍（升高一個八度）。'},
+ {q:'$L=1\\ \\text{m}$、$c=200\\ \\text{m/s}$ 的弦，第 3 諧波頻率 $f_3$ 為？', o:['100\\ \\text{Hz}','200\\ \\text{Hz}','300\\ \\text{Hz}','600\\ \\text{Hz}'], a:2,
+  e:'$f_n=\\dfrac{nc}{2L}$，$f_1=100$ Hz，所以 $f_3=3f_1=300$ Hz。'},
+ {q:'$c=2$、$L=\\pi$，$u(x,0)=0$，$u_t(x,0)=5\\sin x$。則 $u(x,t)=\\,?$', o:['5\\sin 2t\\,\\sin x','\\tfrac52\\sin 2t\\,\\sin x','\\tfrac52\\cos 2t\\,\\sin x','10\\sin 2t\\,\\sin x'], a:1,
+  e:'設 $u=B\\sin 2t\\sin x$，則 $u_t(x,0)=2B\\sin x=5\\sin x\\Rightarrow B=\\tfrac52$。'},
+ {q:'無限長弦，初位移為峰高 8 的單一脈衝、初速度為 0。脈衝分離後，向右傳播的脈衝峰高為？', o:['8','4','2','16'], a:1,
+  e:'d\'Alembert：$u=\\tfrac12[f(x-ct)+f(x+ct)]$，向右與向左各為原波形的一半，峰高 $4$。'}
+];
+let answered=0, correct=0;
+function buildQuiz(){
+  answered=0; correct=0; $('#result').hidden=true;
+  const box=$('#quiz'); box.innerHTML='';
+  Q.forEach((it,i)=>{
+    const d=document.createElement('div'); d.className='qq';
+    d.innerHTML=`<div class="num">第 ${i+1} 題 / 5</div><div class="qt">${it.q}</div><div class="opts"></div><div class="fb" hidden></div>`;
+    tex(d.querySelector('.qt')); const op=d.querySelector('.opts'), fb=d.querySelector('.fb');
+    it.o.forEach((o,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=String.fromCharCode(65+j)+'. '+k(o);
+      b.onclick=()=>{ op.querySelectorAll('button').forEach(x=>x.disabled=true);
+        const ok=j===it.a; op.children[it.a].classList.add('right'); if(!ok) b.classList.add('wrong');
+        if(ok) correct++; answered++;
+        fb.hidden=false; fb.className='fb '+(ok?'ok':'no'); fb.innerHTML=`<b>${ok?'✔ 答對了':'✘ 答錯了'}</b>　${it.e}`; tex(fb);
+        if(answered===Q.length) finish(); };
+      op.appendChild(b); });
+    box.appendChild(d);
+  });
+}
+function finish(){
+  $('#result').hidden=false; const pass=correct>=4;
+  $('#score').textContent=`你答對了 ${correct} / 5 題。`+(pass?'挑戰關已解鎖！':'需要至少 4 題才能解鎖挑戰關。');
+  $('#score').className='score '+(pass?'pass':'fail');
+  $('#toCh').hidden=!pass; $('#retry').hidden=pass;
+  if(pass){ unlocked=Math.max(unlocked,3); steps[3].disabled=false; }
+}
+$('#retry').onclick=()=>{ buildQuiz(); window.scrollTo({top:0,behavior:'smooth'}); };
+$('#toCh').onclick=()=>go(3);
+
+const H=[
+ '波速 $c=\\sqrt{T/\\mu}$；基頻 $f_1=\\dfrac{c}{2L}$，第 $n$ 諧波 $f_n=nf_1$。',
+ '直接把 $n=1,2,3$ 代入給定的 $A_n=\\dfrac{8h}{n^2\\pi^2}\\sin\\dfrac{n\\pi}{2}$；注意 $\\sin\\dfrac{n\\pi}{2}$：$n=1\\to1$、$n=2\\to0$、$n=3\\to-1$。',
+ '無初速度：$u=\\sum A_n\\cos(n\\omega_1t)\\sin\\dfrac{n\\pi x}{L}$。半週期 $\\omega_1t=\\pi$，$\\cos n\\pi=(-1)^n$。對中點只有奇數項存在，所以每項都乘 $-1$，結果就是 $-u(L/2,0)$。'
+];
+let used=0;
+$('#hintBtn').onclick=()=>{
+  if(used>=3) return;
+  const d=document.createElement('div'); d.className='hint'; d.innerHTML=`<div class="tag">提示 ${used+1}</div><div>${H[used]}</div>`; tex(d);
+  $('#hints').appendChild(d); used++;
+  $('#hintBtn').textContent=used<3?`取得提示（剩 ${3-used} 個）`:'提示已用完'; $('#hintBtn').disabled=used>=3;
+};
+$('#solBtn').onclick=()=>{
+  $('#sol').hidden=false; $('#done').hidden=false;
+  $('#hintUsed').textContent=`本次使用提示數：${used} / 3`+(used===0?'　（零提示完成，太厲害了！）':'');
+  steps[3].classList.add('done'); $('#solBtn').disabled=true;
+  tex($('#sol'));
+  $('#done').scrollIntoView({behavior:'smooth',block:'center'});
+};
+$('#restart').onclick=()=>go(0);
+
+function init(){ tex(document.body); draw(); buildQuiz(); }
+if(document.readyState==='complete') init(); else window.addEventListener('load',init);
+})();
+</script>
+
+
+<!-- dofLab:back --><a href="./" aria-label="回到工程數學課程目錄" style="position:fixed;z-index:9999;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#1a237e;color:#fff;font:600 13px/1 'Noto Sans TC',system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.25)">← 課程目錄</a>
+</body></html>
