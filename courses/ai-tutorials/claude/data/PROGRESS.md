@@ -5,7 +5,7 @@
 
 ## 總覽
 
-總單元數：66（kit 1、總覽片 6、單集 45、測驗關卡 11、認證模擬 3）　已完成：44
+總單元數：66（kit 1、總覽片 6、單集 45、測驗關卡 11、認證模擬 3）　已完成：45
 
 ## 單元清單
 
@@ -55,7 +55,7 @@
 | q07-teaching-2 | teaching | 🧪 課程教學測驗（二） | ✅ done | 2026-11-18 |
 | 035-daily-life-overview | daily-life | 生活裡的 AI 小幫手 | ✅ done | 2026-11-25 |
 | 036-daily-life-ep01 | daily-life | 旅遊規劃 | ✅ done | 2026-12-02 |
-| 037-daily-life-ep02 | daily-life | 料理與飲食 | todo | — |
+| 037-daily-life-ep02 | daily-life | 料理與飲食 | ✅ done | 2026-12-09 |
 | 038-daily-life-ep03 | daily-life | 個人理財入門 | todo | — |
 | 039-daily-life-ep04 | daily-life | 健康資訊怎麼問 | todo | — |
 | q08-daily-life-1 | daily-life | 🧪 生活應用測驗（一） | todo | — |
@@ -118,3 +118,4 @@
 - 2026-11-18 UTC｜q07-teaching-2｜✅ done｜teaching/quiz2.html、data/quizzes/q07-teaching-2.json｜8 題（第 5–7 集）、80 分通過，Playwright 實測無錯誤；情境：生活＋智慧自動化＋風能運維
 - 2026-11-25T02:44:33Z｜035-daily-life-overview 生活裡的 AI 小幫手｜完成｜daily-life/overview.html｜QA zh/en 通過，7 分鏡 88 秒；情境：生活＋智慧自動化（智慧家電）＋風能運維（風場參訪）
 - 2026-12-02T02:45:12Z｜036-daily-life-ep01 旅遊規劃｜done｜daily-life/ep01.html｜6 分鏡 83 秒，QA 通過；情境：生活＋智慧自動化（智慧工廠參訪）＋風能運維（風場參訪天候備案）
+- 2026-12-09T02:44:32Z｜037-daily-life-ep02 料理與飲食｜done｜daily-life/ep02.html｜6 分鏡 83 秒，QA zh/en 通過；情境：生活＋智慧自動化（智慧電鍋）＋風能運維（出海補給）

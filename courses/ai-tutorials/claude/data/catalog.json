@@ -970,6 +970,27 @@
             "en"
           ],
           "asof": "2026-12"
+        },
+        {
+          "id": "037-daily-life-ep02",
+          "no": 2,
+          "file": "ep02.html",
+          "path": "daily-life/ep02.html",
+          "title": {
+            "zh": "料理與飲食",
+            "en": "Cooking & Meals"
+          },
+          "sub": {
+            "zh": "冰箱食材變食譜、份量換算、採買清單、一週菜單、過敏與替代食材",
+            "en": "Fridge to recipe, scaling, shopping list, weekly menu, allergies and substitutes"
+          },
+          "shots": 6,
+          "dur": 83,
+          "langs": [
+            "zh",
+            "en"
+          ],
+          "asof": "2026-12"
         }
       ],
       "overview": {
@@ -1024,7 +1045,7 @@
       "quizzes": []
     }
   ],
-  "updated": "2026-12-02",
+  "updated": "2026-12-09",
   "languages": [
     "zh",
     "en"

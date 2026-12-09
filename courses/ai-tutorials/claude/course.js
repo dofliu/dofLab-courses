@@ -972,6 +972,27 @@ window.CLAUDE_COURSE = {
        "en"
       ],
       "asof": "2026-12"
+     },
+     {
+      "id": "037-daily-life-ep02",
+      "no": 2,
+      "file": "ep02.html",
+      "path": "daily-life/ep02.html",
+      "title": {
+       "zh": "料理與飲食",
+       "en": "Cooking & Meals"
+      },
+      "sub": {
+       "zh": "冰箱食材變食譜、份量換算、採買清單、一週菜單、過敏與替代食材",
+       "en": "Fridge to recipe, scaling, shopping list, weekly menu, allergies and substitutes"
+      },
+      "shots": 6,
+      "dur": 83,
+      "langs": [
+       "zh",
+       "en"
+      ],
+      "asof": "2026-12"
      }
     ],
     "overview": {
@@ -1026,7 +1047,7 @@ window.CLAUDE_COURSE = {
     "quizzes": []
    }
   ],
-  "updated": "2026-12-02",
+  "updated": "2026-12-09",
   "languages": [
    "zh",
    "en"
@@ -1427,7 +1448,7 @@ window.CLAUDE_COURSE = {
    "no": 2,
    "title": "料理與飲食",
    "title_en": "Cooking & Meals",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "038-daily-life-ep03",
@@ -1619,6 +1640,6 @@ window.CLAUDE_COURSE = {
    "status": "todo"
   }
  ],
- "live": 43,
+ "live": 44,
  "total": 65
 };
