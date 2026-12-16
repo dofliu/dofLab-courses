@@ -993,6 +993,27 @@ window.CLAUDE_COURSE = {
        "en"
       ],
       "asof": "2026-12"
+     },
+     {
+      "id": "038-daily-life-ep03",
+      "no": 3,
+      "file": "ep03.html",
+      "path": "daily-life/ep03.html",
+      "title": {
+       "zh": "個人理財入門",
+       "en": "Personal Finance Basics"
+      },
+      "sub": {
+       "zh": "記帳分類、預算分配、帳單分析、金融名詞解釋、何時找專業人士",
+       "en": "Sorting expenses, budgeting, bill analysis, plain-language terms, when to see a professional"
+      },
+      "shots": 6,
+      "dur": 83,
+      "langs": [
+       "zh",
+       "en"
+      ],
+      "asof": "2026-12"
      }
     ],
     "overview": {
@@ -1047,7 +1068,7 @@ window.CLAUDE_COURSE = {
     "quizzes": []
    }
   ],
-  "updated": "2026-12-09",
+  "updated": "2026-12-16",
   "languages": [
    "zh",
    "en"
@@ -1457,7 +1478,7 @@ window.CLAUDE_COURSE = {
    "no": 3,
    "title": "個人理財入門",
    "title_en": "Personal Finance Basics",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "039-daily-life-ep04",
@@ -1640,6 +1661,6 @@ window.CLAUDE_COURSE = {
    "status": "todo"
   }
  ],
- "live": 44,
+ "live": 45,
  "total": 65
 };

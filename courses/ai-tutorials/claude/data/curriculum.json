@@ -1345,10 +1345,14 @@
         "金融名詞解釋",
         "何時該找專業人士（非投資建議）"
       ],
-      "status": "in_progress",
-      "updated": "2026-12-16T02:41:56Z",
-      "files": {},
-      "notes": "",
+      "status": "done",
+      "updated": "2026-12-16T02:44:36Z",
+      "files": {
+        "html": "courses/ai-tutorials/claude/daily-life/ep03.html",
+        "src": "courses/ai-tutorials/claude/src/038-daily-life-ep03.js",
+        "i18n": "courses/ai-tutorials/claude/src/038-daily-life-ep03.i18n.js"
+      },
+      "notes": "QA zh/en 全通過（runtime errors none、untranslated none）；6 分鏡 83 秒；圖解 6/6；查證：support.claude.com「Upload files to Claude」、「Create and edit files with Claude」（資訊截至 2026-12）；情境：生活（記帳、預算、家庭帳單）＋智慧自動化（智慧插座用電解讀）＋風能運維（電費單與再生能源憑證名詞，非投資建議）；金額與用電數據皆為示意",
       "cases": {
         "life": "家庭預算與帳單分析",
         "automation": "家中用電與智慧插座數據解讀",
