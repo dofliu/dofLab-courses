@@ -5,7 +5,7 @@
 
 ## 總覽
 
-總單元數：66（kit 1、總覽片 6、單集 45、測驗關卡 11、認證模擬 3）　已完成：46
+總單元數：66（kit 1、總覽片 6、單集 45、測驗關卡 11、認證模擬 3）　已完成：47
 
 ## 單元清單
 
@@ -57,7 +57,7 @@
 | 036-daily-life-ep01 | daily-life | 旅遊規劃 | ✅ done | 2026-12-02 |
 | 037-daily-life-ep02 | daily-life | 料理與飲食 | ✅ done | 2026-12-09 |
 | 038-daily-life-ep03 | daily-life | 個人理財入門 | ✅ done | 2026-12-16 |
-| 039-daily-life-ep04 | daily-life | 健康資訊怎麼問 | todo | — |
+| 039-daily-life-ep04 | daily-life | 健康資訊怎麼問 | ✅ done | 2026-12-23 |
 | q08-daily-life-1 | daily-life | 🧪 生活應用測驗（一） | todo | — |
 | 040-daily-life-ep05 | daily-life | 學新技能與語言 | todo | — |
 | 041-daily-life-ep06 | daily-life | 家務與文件處理 | todo | — |
@@ -120,3 +120,4 @@
 - 2026-12-02T02:45:12Z｜036-daily-life-ep01 旅遊規劃｜done｜daily-life/ep01.html｜6 分鏡 83 秒，QA 通過；情境：生活＋智慧自動化（智慧工廠參訪）＋風能運維（風場參訪天候備案）
 - 2026-12-09T02:44:32Z｜037-daily-life-ep02 料理與飲食｜done｜daily-life/ep02.html｜6 分鏡 83 秒，QA zh/en 通過；情境：生活＋智慧自動化（智慧電鍋）＋風能運維（出海補給）
 - 2026-12-16T02:44:36Z｜038-daily-life-ep03 個人理財入門｜done｜daily-life/ep03.html｜6 分鏡 83 秒，QA zh/en 通過；情境：生活（記帳預算）＋智慧自動化（智慧插座用電）＋風能運維（電費單與憑證名詞）
+- 2026-12-23T02:50:00Z｜039-daily-life-ep04 健康資訊怎麼問｜done｜daily-life/ep04.html｜6 分鏡 83 秒，QA zh/en 通過；情境：生活（檢查報告名詞、看診準備）＋智慧自動化（輪班者睡眠作息）＋風能運維（高空與海上作業前向職醫提問）

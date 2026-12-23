@@ -1014,6 +1014,27 @@ window.CLAUDE_COURSE = {
        "en"
       ],
       "asof": "2026-12"
+     },
+     {
+      "id": "039-daily-life-ep04",
+      "no": 4,
+      "file": "ep04.html",
+      "path": "daily-life/ep04.html",
+      "title": {
+       "zh": "健康資訊怎麼問",
+       "en": "Asking About Health"
+      },
+      "sub": {
+       "zh": "看懂檢查報告名詞、準備看診問題、運動與睡眠習慣、紅旗症狀要就醫、界線：不取代醫師",
+       "en": "Reading lab terms, preparing for a visit, exercise and sleep, red-flag symptoms, boundaries: not a doctor"
+      },
+      "shots": 6,
+      "dur": 83,
+      "langs": [
+       "zh",
+       "en"
+      ],
+      "asof": "2026-12"
      }
     ],
     "overview": {
@@ -1068,7 +1089,7 @@ window.CLAUDE_COURSE = {
     "quizzes": []
    }
   ],
-  "updated": "2026-12-16",
+  "updated": "2026-12-23",
   "languages": [
    "zh",
    "en"
@@ -1487,7 +1508,7 @@ window.CLAUDE_COURSE = {
    "no": 4,
    "title": "健康資訊怎麼問",
    "title_en": "Asking About Health",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "q08-daily-life-1",
@@ -1661,6 +1682,6 @@ window.CLAUDE_COURSE = {
    "status": "todo"
   }
  ],
- "live": 45,
+ "live": 46,
  "total": 65
 };

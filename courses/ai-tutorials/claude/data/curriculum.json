@@ -1373,10 +1373,14 @@
         "紅旗症狀要就醫",
         "界線：不取代醫師"
       ],
-      "status": "in_progress",
-      "updated": "2026-12-23T02:41:56Z",
-      "files": {},
-      "notes": "",
+      "status": "done",
+      "updated": "2026-12-23T02:44:33Z",
+      "files": {
+        "html": "courses/ai-tutorials/claude/daily-life/ep04.html",
+        "src": "courses/ai-tutorials/claude/src/039-daily-life-ep04.js",
+        "i18n": "courses/ai-tutorials/claude/src/039-daily-life-ep04.i18n.js"
+      },
+      "notes": "QA zh/en 全通過（runtime errors none、untranslated none）；6 分鏡 83 秒；圖解 6/6；查證：anthropic.com 醫療與生命科學公告、claude.com 健康資料連接器頁面（資訊截至 2026-12，support.claude.com 未查到對應說明，故只寫概括描述）；情境：生活（檢查報告名詞、看診準備、紅旗症狀）＋智慧自動化（輪班者睡眠與作息問題準備）＋風能運維（高空與海上作業前向職醫提問，許可由醫師與主管確認）；檢查數值與睡眠紀錄皆為示意",
       "cases": {
         "life": "看懂檢查報告名詞",
         "automation": "輪班工作者的睡眠與作息問題準備",
